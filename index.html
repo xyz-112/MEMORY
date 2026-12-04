@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For My Favorite Person ♡</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;500;600;700&family=Sacramento&family=Playfair+Display:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
+
+<style>
+:root {
+    --blue: #e7b6d7;
+    --blue2: #dca9d4;
+    --navy: #784274;
+    --cream: #FFF8ED;
+    --white: #FFFFFF;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: var(--cream);
+    color: var(--navy);
+    font-family: 'Quicksand', sans-serif;
+}
+
+.page {
+    display: none;
+    min-height: 100vh;
+    padding: 35px 20px;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    text-align: center;
+    background:
+        radial-gradient(circle at 10% 10%, #DCEAF4, transparent 35%),
+        var(--cream);
+    animation: fade 0.6s ease;
+}
+
+.page.active {
+    display: flex;
+}
+
+h1 {
+    font: clamp(3rem, 9vw, 5rem) 'Sacramento', cursive;
+    color: var(--navy);
+    margin: 15px 0;
+}
+
+h2 {
+    font: 2.8rem 'Sacramento', cursive;
+    margin-bottom: 22px;
+    color: var(--navy);
+}
+
+p {
+    line-height: 1.9;
+    max-width: 500px;
+    margin: 12px auto;
+    font-size: 1rem;
+}
+
+.eyebrow {
+    letter-spacing: 3px;
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    color: #7898B5;
+}
+
+button {
+    border: none;
+    background: var(--blue2);
+    color: #263F58;
+    padding: 14px 26px;
+    border-radius: 30px;
+    font-family: 'Quicksand', sans-serif;
+    font-weight: 700;
+    font-size: 0.95rem;
+    cursor: pointer;
+    margin: 12px;
+    transition: 0.3s;
+    box-shadow: 0 6px 18px #425D7820;
+}
+
+button:hover {
+    background: #85AAC9;
+    transform: translateY(-3px);
+}
+
+.card {
+    max-width: 510px;
+    width: 100%;
+    padding: 30px;
+    background: white;
+    border: 1px solid var(--blue);
+    border-radius: 25px;
+    box-shadow: 0 12px 35px #425D7815;
+}
+
+.heart {
+    font-size: 3rem;
+    animation: heartbeat 1.5s infinite;
+}
+
+.gallery {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+    width: 100%;
+    max-width: 650px;
+}
+
+.polaroid {
+    background: white;
+    padding: 10px 10px 18px;
+    box-shadow: 0 7px 20px #425D7820;
+}
+
+.polaroid:nth-child(odd) {
+    transform: rotate(-2deg);
+}
+
+.polaroid:nth-child(even) {
+    transform: rotate(2deg);
+}
+
+.polaroid img {
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
+}
+
+.caption {
+    font: 1.5rem 'Sacramento', cursive;
+    margin-top: 10px;
+}
+
+.reasons {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 14px;
+    max-width: 550px;
+    width: 100%;
+}
+
+.reason {
+    padding: 24px 12px;
+    border-radius: 20px;
+    background: white;
+    border: 1px solid var(--blue);
+    box-shadow: 0 5px 15px #425D7810;
+}
+
+.reason span {
+    display: block;
+    font-size: 2rem;
+    margin-bottom: 10px;
+}
+
+.navigation {
+    margin-top: 25px;
+}
+
+.envelope {
+    font-size: 5rem;
+    cursor: pointer;
+    animation: float 2s infinite ease-in-out;
+}
+
+.hidden {
+    display: none;
+}
+
+.final-card {
+    background: #DCEAF4;
+    border-radius: 28px;
+    padding: 35px 22px;
+    max-width: 500px;
+    border: 1px solid white;
+}
+
+.final-card h2 {
+    margin-top: 15px;
+}
+
+footer {
+    margin-top: 35px;
+    font-size: 0.8rem;
+    color: #7898B5;
+}
+
+@keyframes fade {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes heartbeat {
+    50% { transform: scale(1.18); }
+}
+
+@keyframes float {
+    50% { transform: translateY(-12px); }
+}
+
+@media(max-width: 500px) {
+    .gallery {
+        gap: 12px;
+    }
+
+    .polaroid img {
+        height: 165px;
+    }
+
+    .card {
+        padding: 23px;
+    }
+
+    .reason {
+        padding: 18px 8px;
+    }
+}
+</style>
+</head>
+
+<body>
+<div style="position: fixed; bottom: 16px; right: 16px; z-index: 9999; border-radius: 12px; overflow: hidden; box-shadow: 0 4px 14px rgba(0,0,0,0.2);">
+  <iframe
+    style="border-radius:12px"
+  src="https://open.spotify.com/embed/track/7u17DXF5DxhmP8hm63yqJm?utm_source=generator&si=45de5b7b5c724523" 
+    height="80"
+    frameBorder="0"
+    allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+    loading="lazy">
+  </iframe>
+</div>
+<!-- PAGE 1: WELCOME -->
+
+<section class="page active" id="page1">
+
+    <div class="heart">🤍</div>
+
+    <div class="eyebrow">A little surprise for someone special</div>
+
+    <h1>Hey, my love!</h1>
+
+    <p>
+        I made something special for you.
+        A little collection of memories,
+        feelings and all the love in my heart.
+    </p>
+
+    <button onclick="nextPage(2)">
+        Open your surprise ♡
+    </button>
+
+    <footer>made with love, just for Harshil 🎀</footer>
+
+</section>
+
+
+<!-- PAGE 2: LOVE LETTER -->
+
+<section class="page" id="page2">
+
+    <div class="eyebrow">a letter from my heart</div>
+
+    <h2>For you, my love 💌</h2>
+
+    <div class="envelope" onclick="openLetter()">💌</div>
+
+    <button onclick="openLetter()">Open my letter ♡</button>
+
+    <div class="card hidden" id="letter">
+
+        <p>My sweetest Harshil,</p>
+
+        <p>
+            Happy anniversary, Harshil!
+            Things haven't been easy for us,and I know 
+            we both got hurt in the middle of everything 
+            that happened,I didn't want to pretend like 
+            it was nothing,because what we have matters to me to 
+            gloss over the hard parts 
+            
+        </p>
+
+        <p>
+            Even after a rough phase,looking back at our moments 
+            reminds me why i still care about you so much.
+            Thank you for the effort you put into us,for showing up 
+            and for someone i genuinely value in my life
+            
+        </p>
+
+        <p>
+            I hope we keep growing together,
+            making memories, laughing at silly things
+            and choosing each other every day.
+        </p>
+
+        <p>
+            You are my favorite person
+            and one of my happiest thoughts.
+        </p>
+
+        <p style="font:2rem Sacramento;color:#ee8ddc">
+            Forever yours, ♡
+        </p>
+
+    </div>
+
+    <div class="navigation">
+        <button onclick="nextPage(1)">← Back</button>
+        <button onclick="nextPage(3)">Our memories →</button>
+    </div>
+
+</section>
+
+
+<!-- PAGE 3: PHOTO GALLERY -->
+
+<section class="page" id="page3">
+
+    <div class="eyebrow">our little universe</div>
+
+    <h2>Our memories 📸</h2>
+
+    <p>Some moments I wish I could live again and again.</p>
+
+    <div class="gallery">
+
+        <div class="polaroid">
+            <img src="photo1.jpeg" alt="Our memory 1">
+            <div class="caption">my favorite day ♡</div>
+        </div>
+
+        <div class="polaroid">
+            <img src="photo2.jpeg" alt="Our memory 2">
+            <div class="caption">you + me 🎀</div>
+        </div>
+
+        <div class="polaroid">
+            <img src="photo3.jpeg" alt="Our memory 3">
+            <div class="caption">my happy place</div>
+        </div>
+
+        <div class="polaroid">
+            <img src="photo4.jpeg" alt="Our memory 4">
+            <div class="caption">just us, always</div>
+        </div>
+
+    </div>
+
+    <div class="navigation">
+        <button onclick="nextPage(2)">← Back</button>
+        <button onclick="nextPage(4)">A few reasons →</button>
+    </div>
+
+</section>
+
+
+<!-- PAGE 4: REASONS -->
+
+<section class="page" id="page4">
+
+    <div class="eyebrow">a million little reasons</div>
+
+    <h2>Why I love you 💙</h2>
+
+    <div class="reasons">
+
+        <div class="reason">
+            <span>🧸</span>
+            Your cute little ways
+        </div>
+
+        <div class="reason">
+            <span>🌷</span>
+            The way you care
+        </div>
+
+        <div class="reason">
+            <span>💌</span>
+            How you make me smile
+        </div>
+
+        <div class="reason">
+            <span>🦋</span>
+            Simply because you're YOU
+        </div>
+
+    </div>
+
+    <p>And honestly, I could write a thousand more. ♡</p>
+
+    <div class="navigation">
+        <button onclick="nextPage(3)">← Back</button>
+        <button onclick="nextPage(5)">One last surprise →</button>
+    </div>
+
+</section>
+
+
+<!-- PAGE 5: FINAL SURPRISE -->
+
+<section class="page" id="page5">
+
+    <div class="heart">🤍</div>
+
+    <div class="eyebrow">to my favorite human</div>
+
+    <h1>Happy Anniversary!</h1>
+
+    <div class="final-card">
+
+        <h2>My forever favorite ♡</h2>
+
+        <p>
+            If I had to choose all over again,
+            I would still choose you.
+        </p>
+
+        <p>
+            In every lifetime, in every universe,
+            I hope I find my way back to you.
+        </p>
+
+        <p>
+            Here's to us, our love,
+            and all the beautiful memories
+            waiting to be made.
+        </p>
+
+        <button onclick="showSecret()">
+            One last little secret 💌
+        </button>
+
+        <p id="secret" class="hidden"
+           style="font:2rem Sacramento">
+            I love you, Harshil. Always. 💙
+        </p>
+
+    </div>
+
+    <button onclick="nextPage(1)">
+        Read our story again ♡
+    </button>
+
+    <footer>5 December · made with endless love</footer>
+
+</section>
+
+
+<script>
+
+function nextPage(number) {
+
+    document.querySelectorAll('.page').forEach(page => {
+        page.classList.remove('active');
+    });
+
+    document.getElementById('page' + number)
+        .classList.add('active');
+
+    window.scrollTo(0, 0);
+}
+
+function openLetter() {
+    document.getElementById('letter')
+        .classList.remove('hidden');
+}
+
+function showSecret() {
+    document.getElementById('secret')
+        .classList.remove('hidden');
+}
+
+</script>
+<script src="https://www.youtube.com/iframe_api"></script>
+<script>
+  let player, isPlaying = false;
+  function onYouTubeIframeAPIReady() {
+    player = new YT.Player('yt-player', {
+      height: '200', width: '200',
+      videoId: 'NBVnJl1HjPs',
+      playerVars: { autoplay: 0, playsinline: 1, loop: 1, playlist: 'NBVnJl1HjPs' }
+    });
+  }
+  function toggleMusic() {
+    if (!player || !player.playVideo) return;
+    if (isPlaying) {
+      player.pauseVideo();
+      document.getElementById('musicBtn').textContent = '▶ Play Khoya';
+    } else {
+      player.playVideo();
+      document.getElementById('musicBtn').textContent = '⏸ Pause Khoya';
+    }
+    isPlaying = !isPlaying;
+  }
+</script>
+</body>
+</html>
